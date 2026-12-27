@@ -70,8 +70,8 @@ v5 = v4+v1                   #somando vetores com tamannhos diferentes
 teste = v1 %% 2 == 0         #criando um vetor lógico que contém TRUES para pares e FALSE c.contrário        
 impar = v1[!teste]           #selecionando só os números ímpares
 par = v1[teste]              #selecionando só os números pares  
-par2 = which(v1 %% 2 == 0)   #segunda forma de selecionar só os números ímpares
-impar2 = which(v1 %% 2 != 0) #segunda forma de selecionar só os números pares
+par2 = which(v1 %% 2 == 0)   #posições dos números pares
+impar2 = which(v1 %% 2 != 0) #posições dos números ímpares
 teste_personalizado = ifelse(v1%%2==0,"Par","Ímpar") #personalizando a saída do vetor
 any(v1==1)                   #testando se algum elemento do vetor é igual a 1  
 all(v1>=0)                   #testando se todos os elementos do vetor são maiores ou iguais a 0
@@ -102,7 +102,7 @@ names(v1_2)                        #vendo o nome dos elementos do vetor
 v1[2] = 0                           #modificando um elemento do vetor
 v1[v1>3] = 0                           #modificando um elemento do vetor por teste lógico
 
-sort(v1)                           #ordenando de forma descrescente
+sort(v1,decreasing = T)            #ordenando de forma decrescente
 sort(v1,decreasing = F)            #ordenando de forma crescente
 rep(v1,10)                         #repete os elementos de um vetor a quantidade desejada
 
@@ -113,9 +113,9 @@ rep(v1,10)                         #repete os elementos de um vetor a quantidade
 ```{r}
 cat("vetor inicial:", v1)          #escreve na tela um texto
 
-cat("/nvetor inicial:", v1)        #escreve na tela um texto e /n faz pular uma linha
+cat("\nvetor inicial:", v1)        #escreve na tela um texto e \n faz pular uma linha
 
-message("/nvetor inicial:", v1)    #escreve na tela um texto e /n faz pular uma linha
+message("\nvetor inicial:", v1)    #escreve na tela um texto e \n faz pular uma linha
 
 sprintf("meu vetor inicial contem o elemento na primeira entrada %.0f e na segunda entrada o elemento %.0f", v1[1], v1[2]) #escreve textos com padrões de formato decimal desejado
 ```
